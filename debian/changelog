@@ -1,8 +1,10 @@
-cli-installer (0.6.0) unstable; urgency=medium
+cli-installer (0.6.0) UNRELEASED; urgency=medium
 
   [ Axel Konrad ]
   * cli-installer
     - Initial commit with localization for three languages (de, es, fr).
+    
+ -- Axel Konrad <axel.konrad@mailbox.org>  Wed, 04 Nov 2026 15:03:21 +0100
 
 cli-installer (0.5.11) unstable; urgency=medium
 
