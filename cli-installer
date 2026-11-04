@@ -42,15 +42,31 @@
 # echo "" >> /root/debug
 # echo "$(date +%T) Start cli-installer" >> /root/debug
 
+#-----------------------------------------------------------------------
+# Localisation
+
+export TEXTDOMAINDIR="/usr/share/locale"
+export TEXTDOMAIN="cli-installer"
+. gettext.sh
+
+# Variables for 'yes' and 'no` that is used repeatedly.
+echo $"#. TRANSLATORS: Variables for 'yes' and 'no' that are used repeatedly" \
+	> /dev/null
+option_yes=$"Yes"
+option_no=$"No"
+
+#-----------------------------------------------------------------------
+
+echo $"#. TRANSLATORS: ### call_help ###" > /dev/null
 call_help() {
-	echo "Usage: cli-installer -I [interface]"
-	echo "Options:"
-	echo " -v print program version"
-	echo " -h print this help message"
-	echo " -I interface"
-	echo "		select an interface to use with ssft."
-	echo "		options are: text , dialog "
-	echo "		Default is dialog if installed"
+	echo $"Usage: cli-installer -I [interface]
+Options:
+ -v print program version
+ -h print this help message
+ -I interface
+ -- select an interface to use with ssft.
+ -- options are: text , dialog
+ -- Default is dialog if installed"
 	exit
 }
 
@@ -64,40 +80,41 @@ done
 
 
 if [ "$( id -u )" -ne 0 ]; then
-	echo >&2 "E: You need to be root to run the script"
+	echo >&2 $"Error: You need to be root to run the script"
 	exit 1
 fi
 
+echo $"#. TRANSLATORS: ### Set up frontend ###" > /dev/null
 # Set up frontend
 if [ -f /usr/bin/ssft.sh ]; then
 	if [ ! -f /usr/bin/ssft-bak.sh ]; then
 		cp /usr/bin/ssft.sh /usr/bin/ssft-bak.sh
-		sed -i 's/0 0/24 60/' /usr/bin/ssft.sh
+		sed -i 's/0 0/30 80/' /usr/bin/ssft.sh
 	fi
 	. /usr/bin/ssft.sh || exit 1
 
 	[ "$interface" = "text" ] && SSFT_FRONTEND="$interface" || SSFT_FRONTEND="dialog"
 
 	if [ "$SSFT_FRONTEND" = "dialog" ] && [ -z "$(which dialog)" ]; then
-		echo "dialog is not installed"
-		echo "using text instead"
+		echo $"dialog is not installed
+using text instead"
 		SSFT_FRONTEND="text"
 	fi
 else
-	echo "Please install ssft"
+	echo $"Please install ssft"
 	exit 1
 fi
 
-# If we use dialog as front-end then redirect all stderr to ERROR_LOG
+# If we use dialog as front-end then redirect all stderr to ERROR_LOG_FILE
 if [ "$SSFT_FRONTEND" = "dialog" ]; then
 
 	# Log file to write in potential error messages
-	ERROR_LOG=$(mktemp /tmp/error_log.XXXXXXXX)
+	ERROR_LOG_FILE=$(mktemp /tmp/error_log.XXXXXXXX)
 
 	exec 3>&2
 
-	# Use this so all stderr goes to ERROR_LOG
-	exec 2> "$ERROR_LOG"
+	# Use this so all stderr goes to ERROR_LOG_FILE
+	exec 2> "$ERROR_LOG_FILE"
 fi
 
 
@@ -139,9 +156,10 @@ TERM=linux
 # and resets $TERM and ssft.sh.
 trap "rm -f $CONFIG_FILE; TERM=$term_org; mv /usr/bin/ssft-bak.sh /usr/bin/ssft.sh; clear; exit 2" INT HUP QUIT TERM USR1 USR2
 
-
+# config file exists
+echo $"#. TRANSLATORS: ### config file exists ###" > /dev/null
 if [ -f "$CONFIG_FILE" ]; then
-	echo "	ERROR: Config file \"$CONFIG_FILE\" exists. 
+	echo $"Error: Config file $CONFIG_FILE exists.
 	Please remove it and run the script again."
 	exit 1
 else
@@ -193,13 +211,14 @@ yesno() {
 # and exit the program
 # Be carefull of the exit_code used! Use exit_code = 2 if you dont want
 # the config to be deleted
+echo $"#. TRANSLATORS: ### SSFT error_msg ###" > /dev/null
 error_msg() {
-	title="  ERROR  "
+	title=$" ERROR "
 	msg="$1"
-	msg="$msg
-	
-	$ERROR_LOG
-	might contain more information"
+	msg=$"$msg
+
+$ERROR_LOG_FILE
+might contain more information"
 	exit_code="$2"
 	ssft_display_error "$title" "$msg"
 	if [ "$exit_code" -ne 2 ]; then
@@ -246,8 +265,9 @@ select_one() {
 # Function to request a password with ssft_read_password
 # $1 is the message displayed for ssft_read_password
 # returns the exit code of ssft_read_password
+echo $"#. TRANSLATORS: ### SSFT input_pass ###" > /dev/null
 input_pass() {
-	ssft_read_password "  Input Password  " "$1"
+	ssft_read_password $" Input Password " "$1"
 	return "$?"
 }
 
@@ -263,22 +283,23 @@ input_string() {
 ### GENARAL PURPOSE FUNCTIONS
 #-----------------------------------------------------------------------
 # Function to call cfdisk_wrapper to format the hard disk
+echo $"#. TRANSLATORS: ### format_disk ###" > /dev/null
 format_disk() {
-	title="  Format disk  "
-	msg="
-	Do you want to partition your hard disk?"
+	title=$" Format disk "
+	msg=$"
+Do you want to partition your hard disk?"
 	if yesno "$title" "$msg"; then
-		msg="
-		Please choose a partitioning program. 
-		Available programs are:"
+		msg=$"
+Please choose a partitioning program.
+Available programs are:"
 		programs_list="cfdisk fdisk parted"
 		SSFT_DEFAULT="$PARTITION_PROG"
 		
 		if select_one "$title" "$msg" $programs_list; then
 			PARTITION_PROG="$SSFT_RESULT"
-			msg="
-			Please choose a disk to partition.
-			Available disks are:"
+			msg=$"
+Please choose a disk to partition.
+Available disks are:"
 			partition_list=$(/usr/share/fll-installer-common/disk -d 2>/dev/null)
 			
 			if select_more "$title" "$msg" $partition_list; then
@@ -289,66 +310,82 @@ format_disk() {
 			fi
 		fi
 	else
-		msg="
-		You have chosen not to partition your hard disk.
-		If you have not at least one partition on the disk the
-		installer will not be able to complete the installation
-		If you do not have a partition please abort now!
+		msg=$"
+You have chosen not to partition your hard disk.
+If you have not at least one partition on the disk the
+installer will not be able to complete the installatio
+If you do not have a partition please abort now!
 
-		Press ctrl+C to abort or ENTER to continue"
+Press ctrl+C to abort or ENTER to continue"
 		display_msg "$title" "$msg"
 	fi
 }
 
 # Function for timezone selection
+echo $"#. TRANSLATORS: ### set_timezone ###" > /dev/null
 set_timezone() {
 	initialTZ="$(timedatectl | grep -o "Time zone: .*" | cut -d " " -f 3-)"
-	title="  Timezone selection  "
-	msg="
-	Current timezone is: $initialTZ
+	title=$" Timezone selection "
+	msg=$"
+Current timezone is: $initialTZ
 
-	Do you want to change the timezone?"
+Do you want to change the timezone?"
 	if yesno "$title" "$msg"; then
 		dpkg-reconfigure tzdata
 	else
-		msg="
-		Keeping current timezone"
+		msg=$"
+Keeping current timezone"
 		display_msg "$title" "$msg"
 	fi
 }
 
 # Internet connection test.
+echo $"#. TRANSLATORS: ### check_con ###" > /dev/null
 check_con() {
+	title=$" Internet connection "
 	if ping -c 2 siduction.org 2>/dev/null | grep -q "2 received"; then
 		CONNECT="yes"
+		return
 	else
-		title="  Internet connection  "
-		msg="
-		I: No Internet connection!
-		
-		Would you like to set up a connection?"
-		if yesno "$title" "$msg"; then
-			clear
-			/usr/bin/nmtui
-			clear
-			# We do it twice. Somtimes the first failed.
-			ping -c 2 siduction.org &>/dev/null
-			sleep 1
-			if ping -c 3 siduction.org 2>/dev/null | grep -q "3 received"; then
-			CONNECT="yes"
-			fi
-		fi
+		msg=$"
+No Internet connection!
+"
 	fi
+
 	if [ "$CONNECT" = "no" ]; then
-		msg="
-		Continue without Internet connection? "
+		if [ $(command -v nmtui) ]; then
+		msg=$"$msg
+Would you like to set up a connection?"
+			if yesno "$title" "$msg"; then
+				clear
+				/usr/bin/nmtui
+				clear
+				# We do it twice. Somtimes the first failed.
+				ping -c 2 siduction.org &>/dev/null
+				sleep 1
+				if ping -c 2 siduction.org 2>/dev/null | grep -q "2 received"; then
+				CONNECT="yes"
+				return
+				fi
+			fi
+		elif [ $(command -v connmand) ]; then
+			msg=$"$msg
+If you want to connect to the Internet,
+please use the graphical program 'connman'
+and then restart the cli-installer.
+"
+		fi
+
+		
+		msg=$"
+Continue without Internet connection?"
 		if yesno "$title" "$msg"; then
-			msg="
-			You will then be unable to update the  
-			apt source files or install software."
+			msg=$"
+You will then be unable to update the
+apt source files or install software."
 			display_msg "$title" "$msg"
 		else
-			error_msg "cli-installer canceled in check_con" "1"
+			error_msg $"cli-installer canceled in check_con" "1"
 		fi
 	fi
 clear
@@ -360,36 +397,38 @@ clear
 # $3 var to check if string is a password
 # $4 minimum length of other than password (positive integer)
 # $5 the function from where the request comes
+echo $"#. TRANSLATORS: ### length_check ###" > /dev/null
 length_check() {
 	string="$1"
 	type="$2"
 	is_pass="$3"
 	num="$4"
-	title="  $5  "
+	title=" $5 "
 	if [ "$is_pass" = "yes" ]; then
 		while [ "${#string}" -lt 6 ]; do
-			msg="
-			The password is too short!
-			It needs to be at least 6 characters long
+			msg=$"
+The password is too short!
+It needs to be at least 6 characters long
 
-			Enter a $type password. Will not be echoed"
+Enter a $type password. Will not be echoed"
 			if input_pass "$msg"; then
 				string="$SSFT_RESULT"
 			else
-				error_msg "Can not continue without a password" "1"
+				error_msg $"Can not continue without a password" "1"
 			fi
 		done
 	else
 		while [ "${#string}" -lt "$num" ]; do
-			msg="
-			The $type is too short!
-			It needs to be at least $num characters long
+		$"#. Translater info: $type can be username, hostname, password"
+			msg=$"
+The $type is too short!
+It needs to be at least $num characters long
 
-			Enter $type again."
+Enter $type again."
 			if input_string "$title" "$msg"; then
 				string="$SSFT_RESULT"
 			else
-				error_msg "Can not continue without a $type" "1"
+				error_msg $"Can not continue without a $type" "1"
 			fi
 		done
 	fi
@@ -406,24 +445,25 @@ length_check() {
 # $1 password 1
 # $2 password 2
 # $3 password type "user" or "root"
+echo $"#. TRANSLATORS: ### compare_pass ###" > /dev/null
 compare_pass() {
 	pass1="$1"
 	pass2="$2"
 	type="$3"
 	while [ "$pass1" != "$pass2" ]; do
-		msg="
-		The passwords do not match
-		Enter a $type password. Will not be echoed"
+		msg=$"
+The passwords do not match
+Enter a $type password. Will not be echoed"
 		if input_pass "$msg"; then
 			pass1="$SSFT_RESULT"
 		else
-			error_msg "Can not continue without a $type password" "1"
+			error_msg $"Can not continue without a $type password" "1"
 		fi
 		# This line will set ${type}PASS assuming that it passes the length test
 		length_check "$pass1" "$type" "yes"
 
-		msg="
-		Please enter the password again. Will not be echoed"
+		msg=$"
+Please enter the password again. Will not be echoed"
 		if input_pass "$msg"; then
 			pass2="$SSFT_RESULT"
 		else
@@ -435,6 +475,7 @@ compare_pass() {
 # Function to make sure that all disks are unmounted before
 # partition program start and before installation start
 # $1 is 1 if config was not written or 2 if config was written
+echo $"#. TRANSLATORS: ### check_for_mounted_disks ###" > /dev/null
 check_for_mounted_disks() {
 	/usr/share/fll-installer-common/um_all "check"
 
@@ -443,45 +484,45 @@ check_for_mounted_disks() {
 	exit_status="$?"
 
 	if [ "$exit_status" -eq 1 ]; then
-		title="  Unmount Partitions  "
-		msg="
-		Some partitions are still mounted.
-		You'll need to unmount them for
-		the installer to continue.
-		
-		Unmount now?"
+		title=$" Unmount Partitions "
+		msg=$"
+Some partitions are still mounted.
+You'll need to unmount them for
+the installer to continue.
+
+Unmount now?"
 		if yesno "$title" "$msg"; then
 			/usr/share/fll-installer-common/um_all
 			exit_status="$?"
 			if [ "$exit_status" -eq 1 ]; then
 				if [ "$before_config_write" -eq 1 ]; then
-					msg="
-					Could not unmount all partitions.
-					Aborting.."
+					msg=$"
+Could not unmount all partitions.
+Aborting.."
 				else
-					msg="
-					Could not unmount all partitions.
-					Aborting..
+					msg=$"
+Could not unmount all partitions.
+Aborting..
 
-					I: If you choose 'no' the configuration file will
-					stay in $CONFIG_FILE!"
+If you choose 'no' the configuration file will
+stay in $CONFIG_FILE!"
 				fi
 				error_msg "$msg" "$before_config_write"
 			else
-				display_msg "$title" "Partitions unmounted successfully"
+				display_msg "$title" $"Partitions unmounted successfully"
 			fi
 		else
 			if [ "$before_config_write" -eq 1 ]; then
-			msg="
-			You chose not to unmount the partitions.
-			Aborting.."
+			msg=$"
+You chose not to unmount the partitions.
+Aborting.."
 			else
-			msg="
-			You chose not to unmount the partitions.
-			Aborting..
+			msg=$"
+You chose not to unmount the partitions.
+Aborting..
 
-			I: If you choose 'no' the configuration file will
-			stay in $CONFIG_FILE!"
+If you choose 'no' the configuration file will
+stay in $CONFIG_FILE!"
 			fi
 			error_msg "$msg" "$before_config_write"
 		fi
@@ -539,39 +580,41 @@ part_pick() {
 	fi
 }
 
-# The function checks whether the selected partition can be used as an ESP.
+# The function checks whether the selected partition
+# can be used as an ESP.
+echo $"#. TRANSLATORS: ### check_efi ###" > /dev/null
 check_efi() {
 	local partition="$1"
 	local title_pre="$title"
 
 	if check_gpt "$partition" && [ "$result" = "no" ]; then
-		msg_ch_efi_1=" The device does not have a GUID partition table.
-		An ESP is not necessary."
+		msg_ch_efi_1=$" The device does not have a GUID partition table.
+An ESP is not necessary."
 		efi_result="1"
 		
 	elif ! grep -q '[a-z]1$' <<< "$partition"; then
-		msg_ch_efi_2=" It is not the first partition on this device."
+		msg_ch_efi_2=$" It is not the first partition on this device."
 		efi_result="2"
 		
 	elif check_esp "$partition" && [ "$result" = "no" ]; then
-		msg_ch_efi_3=" The partition type is not set to EFI System."
+		msg_ch_efi_3=$" The partition type is not set to EFI System."
 		efi_result="3"
 		
 	elif check_vfat "$partition" && [ "$result" = "no" ]; then
-		title="  ESP format is incorrect  "
-		msg="
-		The format for the ESP must be vfat.
+		title=$" ESP format is incorrect "
+		msg=$"
+The ESP must be formatted as vfat.
 
-		Q: Do you want the program to format $partition?
+Do you want the program to format $partition?
 
-		VERY IMPORTANT WARNING! 
-		This will destroy all data on $partition! "
+VERY IMPORTANT WARNING!
+This will destroy all data on $partition!"
 		if yesno "$title" "$msg"; then
 			mkfs.vfat "$partition" &>/dev/null
 			efi_result="0"
 			title="$title_pre"
 		else
-			msg_ch_efi_4=" The file system format is not suitable. "
+			msg_ch_efi_4=$" The file system format is not suitable."
 			efi_result="4"
 		fi
 	else
@@ -579,21 +622,23 @@ check_efi() {
 	fi
 }
 
-# The function checks whether the selected partition can be used as an XBOOTLDR.
+# The function checks whether the selected partition
+# can be used as an XBOOTLDR.
+echo $"#. TRANSLATORS: ### check_xboot ###" > /dev/null
 check_xboot() {
 	local partition="$1"
 
 	result="no"
 	if [ "$(lsblk -n -o PARTTYPE "$partition")" = "$XBOOT_UUID" ] ; then
 		if check_vfat "$partition" && [ "$result" = "no" ]; then
-			title="  XBOOTLDR format is incorrect  "
-			msg="
-			The format for the XBOOTLDR must be vfat. 
+			title=$" XBOOTLDR format is incorrect "
+			msg=$"
+The XBOOTLDR partition must be formatted as vfat.
 
-			Q: Do you want the program to format $partition? 
+Do you want the program to format $partition?
 
-			VERY IMPORTANT WARNING! 
-			This will destroy all data on $partition! "
+VERY IMPORTANT WARNING!
+This will destroy all data on $partition!"
 			if yesno "$title" "$msg"; then
 				mkfs.vfat "$partition" &>/dev/null
 				result="ok"
@@ -628,24 +673,24 @@ remove_part_point() {
 #-----------------------------------------------------------------------
 
 # Function that asks the user whether to enable non-free sources.
+echo $"#. TRANSLATORS: ### non_free_sources ###" > /dev/null
 non_free_sources() {
-	title="  Additional non-free sources  "
-	msg="
-	Would you also like to use 'non-free' sources?
+	title=$" Additional non-free sources "
+	msg=$"
+Would you also like to use 'non-free' sources?
 
-	Default is 'no'.
+Default is '$option_no'.
 
-I: This allows you to install non-free drivers
-	(like nvidia) or proprietary software. It adds
-	'contrib' and 'non-free' to your software sources.
-	
-	This means that you diviate from the debian dfsg
-	guidelines."
-	options="no yes"
-	SSFT_DEFAULT="no"
+Selecting '$option_yes' adds 'contrib' and 'non-free' packages to the
+software sources. This allows you to install proprietary software or
+non-free drivers (like nvidia).
+This means that you diviate from the debian dfsg guidelines."
+
+	options="$option_no $option_yes"
+	SSFT_DEFAULT="$option_no"
 
 	select_one "$title" "$msg" $options
-	if [ "$SSFT_RESULT" = "yes" ]; then
+	if [ "$SSFT_RESULT" = "$option_yes" ]; then
 		dir_pre="$(pwd)"
 		cd /etc/apt/sources.list.d/ || exit 1
 		
@@ -664,30 +709,32 @@ I: This allows you to install non-free drivers
 		
 		# Synchronize the package index files from their sources.
 		if [ "$CONNECT" = "yes" ]; then
-			display_msg "$title" "
-			Now the package index files are 
-			synchronized from their sources."
+			display_msg "$title" $"
+Now the package index files are
+synchronized from their sources."
 			clear
 			/usr/bin/apt update
 			sleep 2
 		else
-			display_msg "$title" "
-			E: No internet connection. 
-			Can't update the package index files."
+			display_msg "$title" $"
+Error:
+No internet connection.
+Can't update the package index files."
 		fi
 	fi
 }
 
 # Only for root partition
+echo $"#. TRANSLATORS: ### format_root ###" > /dev/null
 format_root() {
-	title="  Format hard disk  "
-	msg="
-	Do you want the installer to format
-	your root partition?"
+	title=$" Format hard disk "
+	msg=$"
+Do you want the installer to format
+your root partition?"
 	if yesno "$title" "$msg"; then
-		msg="
-		Select the file system to format your
-		root partition with."
+		msg=$"
+Select the file system to format your
+root partition with."
 		select_fs "$msg"
 	else
 		FORMAT_HD="no"
@@ -696,15 +743,15 @@ format_root() {
 
 # Only for root partition
 select_fs() {
-	title="  Filesystem selection  "
+	title=$" Filesystem selection "
 	msg="$1"
 	options="ext4 ext2 btrfs xfs"
 	if select_one "$title" "$msg" $options; then
 		FILESYSTEM="$SSFT_RESULT"
 	else
-		error_msg "
-		Cannot continue without specifying the
-		file system format for the root partition." "1"
+		error_msg $"
+Cannot continue without specifying the
+file system format for the root partition." "1"
 	fi
 
 	# If the user selects btrfs we have some work to do.
@@ -714,15 +761,15 @@ select_fs() {
 		MNT_POINTS="${MNT_POINTS/root /}"
 		
 		# Install Snapper and siduction-btrfs
-		display_msg "$title" "
-			Your selection is btrfs. 
-			Packages Snapper and siduction-btrfs 
-			will now be installed. "
+		display_msg "$title" $"
+Your selection is btrfs.
+Packages Snapper and siduction-btrfs
+will now be installed."
 		clear
 		if ! /usr/bin/apt install /usr/share/siduction/btrfs-packages/*; then
-			display_msg "$title" "
-			E: Can't install Snapper and siduction-btrfs.
-			You will need to do this after the system installation."
+			display_msg "$title" $"
+Can't install Snapper and siduction-btrfs.
+You will need to do this after the system installation."
 			return
 		fi
 		sleep 2
@@ -738,11 +785,12 @@ select_fs() {
 	fi
 }
 
+echo $"#. TRANSLATORS: ### choose_root ###" > /dev/null
 choose_root() {
-	title="  Install Partition  "
-	msg="
-	Choose a partition to install siduction onto.
-	Available partitions are:"
+	title=$" Install Partition "
+	msg=$"
+Choose a partition to install siduction onto.
+Available partitions are:"
 	if select_one "$title" "$msg" $PART_LIST "custom"; then
 		ROOT_PARTITION="$SSFT_RESULT"
 		if [ "$ROOT_PARTITION" = "custom" ]; then
@@ -765,23 +813,25 @@ choose_root() {
 
 # Function where the user can enter a root partition in case
 # the script didnt detect any partitions or the correct partition
+echo $"#. TRANSLATORS: ### custom_root ###" > /dev/null
 custom_root() {
-	#give the user the option to manually set a root partition in case no partitions were found
-	title="  Partitioning  "
-	msg="
-	No partitions were detected by the installer.
-	Do you want to manually set a partion?"
+	# give the user the option to manually set a root partition
+	# in case no partitions were found
+	title=$" Partitioning "
+	msg=$"
+No partitions were detected by the installer.
+Do you want to manually set a partion?"
 	if yesno "$title" "$msg"; then
-		msg="
-		Please input a root partition. "
-		if input_string "Root partition" "$msg"; then
+		msg=$"
+Please input a root partition."
+		if input_string $" Root partition " "$msg"; then
 			ROOT_PARTITION="$SSFT_RESULT"
 			while true; do
 				partition_valid="true"
 				if [ ! -b "$ROOT_PARTITION" ]; then
-					msg="
-					The partition you entered is not a block device. 
-					Please enter a root partition. "
+					msg=$"
+The partition you entered is not a block device.
+Please enter a root partition."
 					# not a block device. not valid partition
 					partition_valid="false"
 				fi
@@ -795,9 +845,9 @@ custom_root() {
 					true
 				elif ! grep -qE "^/dev/([sv]d[a-z][0-9]+|nvme[0-9]n[0-9]p[0-9]+)" \
 					 <<< "$ROOT_PARTITION"; then
-					msg="
-					You have not entered a valid partition. 
-					Please enter a root partition "
+					msg=$"
+You have not entered a valid partition.
+Please enter a root partition"
 					# turns out partition was not valid
 					partition_valid="false"
 				fi
@@ -807,10 +857,10 @@ custom_root() {
 					# all good
 					break
 				else
-					if input_string "  Root partition  " "$msg"; then
+					if input_string " Root partition " "$msg"; then
 						ROOT_PARTITION="$SSFT_RESULT"
 					else
-						error_msg "Can not continue without root partition" "1"
+						error_msg $"Can not continue without root partition" "1"
 					fi
 				fi
 			done
@@ -823,27 +873,28 @@ custom_root() {
 			error_msg "Can not continue without root partition" "1"
 		fi
 	else
-		error_msg "Can not continue without partition" "1"
+		error_msg $"Can not continue without partition" "1"
 	fi
 }
 
 # Ask the user to select a boot loader
+echo $"#. TRANSLATORS: ### input_boot_loader ###" > /dev/null
 input_boot_loader() {
-	title="  Bootloader  "
-	msg="
-	Select a bootloader.
-	
-	Default is GRUB.
-	
-	I: systemd-boot requires:
-	- UEFI hardware
-	- GPT partition table
-	- The following partitions must be on the same disk.
-	-- ESP, first partition, vfat file system
-	-- OS partition, mountpoint /
-	-- Optional:
-	-- XBOOTLDR, at least 1 GB, vfat file system
-	-- (recommended for dual-boot with Windows)"
+	title=" Bootloader "
+	msg=$"
+Select a bootloader.
+
+Default is GRUB.
+
+I: systemd-boot requires:
+- UEFI hardware
+- GPT partition table
+- The following partitions must be on the same disk.
+-- ESP, first partition, vfat file system
+-- OS partition, mountpoint /
+-- Optional:
+-- XBOOTLDR, at least 1 GB, vfat file system
+-- (recommended for dual-boot with Windows)"
 	options="GRUB systemd-boot"
 	SSFT_DEFAULT="GRUB"
 	if select_one "$title" "$msg" $options; then
@@ -851,10 +902,10 @@ input_boot_loader() {
 		
 		if [ "$BOOT_LOADER" = "systemd-boot" ]; then
 		# Verify that the requirements for systemd-boot are met.
-			title="  systemd-boot installation verification  "
-			msg="
-			The check of the conditions for installing 
-			systemd-boot will now start. "
+			title=$" systemd-boot installation verification "
+			msg=$"
+The check of the conditions for installing
+systemd-boot will now start."
 			display_msg "$title" "$msg"
 			msg=""
 			
@@ -872,7 +923,7 @@ input_boot_loader() {
 					if [ "$result" = "ok" ]; then
 						found_xboot="$found"
 					fi
-					title="  Bootloader  "
+					title=" Bootloader "
 				fi
 				
 				# 2) ESP
@@ -893,11 +944,11 @@ input_boot_loader() {
 							mnt_point="boot"
 							MOUNT_POINT_LIST="$MOUNT_POINT_LIST$found_xboot:/$mnt_point "
 							remove_part_point "$found_xboot"
-							msg="
-							SUCCESS 
-							Use ESP, mounted at /efi 
-							and
-							XBOOTLDR, mounted at /boot "
+							msg=$"
+SUCCESS
+Use $found as ESP, mounted at /efi
+and
+$found_xboot as XBOOTLDR, mounted at /boot"
 						else
 							# ESP only, mount at /boot
 							mnt_point="boot"
@@ -906,34 +957,36 @@ input_boot_loader() {
 							# The ‘efi’ mount points must also be removed.
 							mnt_point="efi"
 							remove_part_point
-							msg="
-							SUCCESS 
-							Use ESP, mounted at /boot "
+							msg=$"
+SUCCESS
+Use $found as ESP, mounted at /boot"
 						fi
 						BOOT_WHERE="ESP"
 					else
 					# Error with the properties of the ESP.
 						eval msg=\$msg_ch_efi_$efi_result
-						msg="
-						ERROR with the properties of the ESP. 
-						$msg
-						
-						What would you like to do? "
-						options="Fallback_to_GRUB Cancel_the_cli-installer"
-						SSFT_DEFAULT="Fallback_to_GRUB"
+						msg=$"
+ERROR with the properties of the ESP.
+$msg
+
+What would you like to do?"
+						option_1_lang=$"Fallback_to_GRUB"
+						option_2_lang=$"Cancel_the_cli-installer"
+						options="$option_1_lang $option_2_lang"
+						SSFT_DEFAULT="$option_1_lang"
 						select_one "$title" "$msg" "$options"
 						
 						case "$SSFT_RESULT" in
-							Fallback_to_GRUB)
+							$option_1_lang)
 							BOOT_LOADER="GRUB"
-							msg="
-							Switch to the GRUB boot manager. "
+							msg=$"
+Switch to the GRUB boot manager."
 							# Leave the mount point and remove the unuseable partition.
 							mnt_point=""
 							remove_part_point "$found"
 							;;
 							*)
-							msg=" cli-installer due to unusable ESP canceled"
+							msg=$"cli-installer due to unusable ESP canceled"
 							error_msg "$msg" "1"
 							;;
 						esac
@@ -941,29 +994,30 @@ input_boot_loader() {
 				else
 					BOOT_LOADER="GRUB"
 					part_name "$ROOT_PARTITION"
-					msg="
-					ERROR: No ESP found on $d_name.
-					Switch to the GRUB boot manager."
+					msg=$"
+ERROR: No ESP found on $d_name.
+Switch to the GRUB boot manager."
 				fi
 			else
 				BOOT_LOADER="GRUB"
-				title="  Bootloader  "
-				msg="
-				ERROR:
-				No Globally Unique Identifier Partition Table (GPT)
-				on the HD.
-				Switch to the GRUB boot manager."
+				title=" Bootloader "
+				msg=$"
+ERROR:
+No Globally Unique Identifier Partition Table (GPT)
+on the HD.
+Switch to the GRUB boot manager."
 			fi
 			display_msg "$title" "$msg"
 		fi
 	else
-		msg=" cli-installer canceled in input_boot_loader"
+		msg=$"cli-installer canceled in input_boot_loader"
 		error_msg "$msg" "1"
 	fi
 }
 
 # For GRUB only
 # Ask the user where he wants to place the boot-loader
+echo $"#. TRANSLATORS: ### place_boot_loader ###" > /dev/null
 place_boot_loader() {
 	local msg_noesp=""
 	if [ "$BOOT_LOADER" = "systemd-boot" ]; then
@@ -974,9 +1028,9 @@ place_boot_loader() {
 		return 0
 	else
 		part_name "$ROOT_PARTITION"
-		title="  Bootloader  "
-		msg="
-		Where do you want the boot-loader to be installed?"
+		title=" Bootloader "
+		msg=$"
+Where do you want the boot-loader to be installed?"
 		options="ESP MBR Partition"
 		SSFT_DEFAULT="ESP"
 		if select_one "$title" "$msg" $options; then
@@ -991,16 +1045,16 @@ place_boot_loader() {
 				found="$(lsblk -n -o PATH -Q 'PARTTYPE=="'"$ESP_UUID"'"')"
 				if [ -z "$found" ]; then
 					BOOT_WHERE="MBR"
-					msg_noesp="
-					No ESP found.
-					"
+					msg_noesp=$"
+No ESP found.
+"
 				fi
 				# Select an ESP and check its availability.
 				while [ -n "$found" ]; do
 					mnt_point="boot/efi"
-					title="  Bootloader  "
-					msg="
-					Please select a partition to be used as ESP. "
+					title=" Bootloader "
+					msg=$"
+Please select a partition to be used as ESP."
 					if select_one "$title" "$msg" $found; then
 						partition="$SSFT_RESULT"
 						check_efi "$partition"
@@ -1015,29 +1069,30 @@ place_boot_loader() {
 							# Partition not useable as ESP.
 							# Take the message that correspond to the check_efi result.
 							eval msg=\$msg_ch_efi_$efi_result
-							title="  $partition cannot be ESP  "
-							msg="
-							$msg
-							
-							What would you like to do? "
-							options=" Repeat_selection \
-									Fallback_to_MBR \
-									Cancel_the_cli-installer"
-							SSFT_DEFAULT="Repeat_selection"
+							title=$" $partition cannot be ESP "
+							msg=$"
+$msg
+
+What would you like to do?"
+							option_1_ESP=$"Repeat_selection"
+							option_2_ESP=$"Fallback_to_MBR"
+							option_3_ESP="Cancel_the_cli-installer"
+							options="$option_1_ESP $option_2_ESP $option_3_ESP"
+							SSFT_DEFAULT="$option_1_ESP"
 							select_one "$title" "$msg" "$options"
 							case "$SSFT_RESULT" in
-								Repeat_selection)
-								msg="
-								$partition cannot be ESP 
-								Select another partition. "
+								$option_1_ESP)
+								msg=$"
+$partition cannot be ESP
+Select another partition."
 								found=$(sed -E "s|$SSFT_RESULT ?||" <<< "$found")
 								continue
 								;;
-								Fallback_to_MBR)
+								$option_2_ESP)
 								BOOT_WHERE="MBR"
 								clear && break
 								;;
-								Cancel_the_cli-installer)
+								$option_3_ESP)
 								msg="cli-installer due to unusable ESP canceled"
 								error_msg "$msg" "1"
 								;;
@@ -1045,40 +1100,41 @@ place_boot_loader() {
 							;;
 						esac
 					else
-						msg="cli-installer canceled in the place_boot_loader, select ESP"
+						msg=$"cli-installer canceled in
+the place_boot_loader, select ESP"
 						error_msg "$msg" "1"
 					fi
 				done
 			fi
 		else
-			msg="cli-installer canceled in place_boot_loader"
+			msg=$"cli-installer canceled in place_boot_loader"
 			error_msg "$msg" "1"
 		fi
 		
 		# Output the result.
-		title="  Bootloader  "
+		title=" Bootloader "
 		case "$BOOT_WHERE" in
 			ESP)
-			msg="
-			GRUB will be installed on to ESP $partition
-			mounted at /boot/efi."
+			msg=$"
+GRUB will be installed on to ESP $partition
+mounted at /boot/efi."
 			;;
 			MBR)
 			partition=""
 			mnt_point="/efi"
-			msg="$msg_noesp
-			GRUB will be installed on to the MBR of $d_name. "
+			msg=$"$msg_noesp
+GRUB will be installed on to the MBR of $d_name."
 			;;
 			Partition)
 			partition=""
 			mnt_point="/efi"
-			msg="
-			GRUB will be installed on to the root partition 
-			$p_name or on a partition of your choice 
-			that is mounted under /boot. 
+			msg=$"
+GRUB will be installed on to the root partition
+$p_name or on a partition of your choice
+that is mounted under /boot.
 
-			You can make your selection in the module 
-			'Set mount points'. "
+You can make your selection in the module 
+'Set mount points'."
 			;;
 			*)
 			;;
@@ -1090,10 +1146,11 @@ place_boot_loader() {
 	fi
 }
 
+echo $"#. TRANSLATORS: ### auto_detect_swap ###" > /dev/null
 auto_detect_swap() {
-	title="  Swap autodetect  "
-	msg="
-	Do you want the installer to autodetect swap? "
+	title=$" Swap autodetect "
+	msg=$"
+Do you want the installer to autodetect swap?"
 	if yesno "$title" "$msg"; then
 		SWAP_LIST="$(blkid -t TYPE=swap -o device | tr '\n' ' ')"
 	else
@@ -1102,83 +1159,88 @@ auto_detect_swap() {
 	fi
 }
 
+echo $"#. TRANSLATORS: ### select_swap ###" > /dev/null
 select_swap() {
-	title="  Select swap  "
+	title=$" Select swap "
 	if [ -n "$SWAP_PART_LIST" ]; then
-		msg="
-		Select the partition(s) you want to be 
-		used as swap by the installer "
+		msg=$"
+Select the partition(s) you want to be
+used as swap by the installer"
 		if select_more "$title" "$msg" $SWAP_PART_LIST; then
 			# ssft returns a list with \n in it. Change it to " " and also use
 			# sed to remove the space at the end of the line
 			SWAP_LIST="$(echo "$SSFT_RESULT" | tr '\n' ' ' | sed 's/ $//' )"
 		fi
 	else
-		msg="
-		You have no swap partitions. 
-		Nothing to select "
+		msg=$"
+You have no swap partitions.
+Nothing to select"
 		display_msg "$title" "$msg"
 	fi
 }
 
 # Set mount points for partitions other than root and swap
+echo $"#. TRANSLATORS: ### mount_points ###" > /dev/null
 mount_points() {
+	title=$" Set mount points "
 	local msg_1
-	msg_1="
-W: The partitions need to be already formated.
+	msg_1=$"
+WARNING:
+The partitions need to be already formated.
 
-I: The root partition and, if specified earlier, 
-	the swap partition, have already been set up 
-	and should not be set up again.
-	"
-	title="  Set mount points  "
+The root partition and, if specified earlier,
+the swap partition, have already been set up
+and should not be set up again.
+"
 	if [ "$FILESYSTEM" = "btrfs" ]; then
-		msg="
-W: The Btrfs file system was selected for the
-		installation. We strongly recommend against
-		creating any additional partitions.
-		Instead, additional subvolumes should be
-		created as needed after installation and let
-		Btrfs handle disk space management automatically.
-		$msg_1
-		Do you still want to continue set mount points?"
+		msg=$"
+WARNING:
+The Btrfs file system was selected for the
+installation. We strongly recommend against
+creating any additional partitions.
+Instead, additional subvolumes should be
+created as needed after installation and let
+Btrfs handle disk space management automatically.
+$msg_1
+Do you still want to continue set mount points?"
 	else
-		msg="
+		msg=$"
 Do you want to set mount points for other partitions?
-	$msg_1"
+$msg_1"
 	fi
 	
 	if [ -n "$PART_LIST" ]; then
 		if yesno "$title" "$msg"; then
 			set_mount_points
-			msg="
-			Finished setting mount points.
-			$msg"
+			msg=$"
+Finished setting mount points.
+$msg"
 			display_msg "$title" "$msg"
 		fi
 	fi
 }
 
+echo $"#. TRANSLATORS: ### set_mount_points ###" > /dev/null
 set_mount_points() {
 	local bad_chars=""
 	local msg_2
 	mnt_point=""
 	while [ -n "$PART_LIST" ]; do
-		msg="
-		Choose a partition to set its mount point. 
-		Available partitions are:"
+		msg=$"
+Choose a partition to set its mount point.
+Available partitions are:"
 		
 		if select_one "$title" "$msg" $PART_LIST; then
 			partition="$SSFT_RESULT"
 			
-			msg="
-			Choose a mount point for $partition "
+			msg=$"
+Choose a mount point for $partition"
 			if ! select_one "$title" "$msg" $MNT_POINTS; then
 			# SEE TO OFFER THE USER THE OPTION TO CANCEL
 			# IN CASE HE CHOSE THE WRONG MOUNT POINT
 			# If user pressed cancel break out of the loop
-				msg="
-				You have canceled the process. "
+				msg=$"
+You have canceled the process."
 				break
 			fi
 			mnt_point="$SSFT_RESULT"
@@ -1192,34 +1254,37 @@ set_mount_points() {
 				CHECK_IF_HOME_EXISTS="yes"
 				;;
 				self_specify)
-				msg=" 
-				Please input a mount point for $partition "
+				msg=$"
+Please input a mount point for $partition"
 				until ! input_string "$title" "$msg"; do
 					# Check for invalid input.
 					mnt_point="$(sed -e 's|^/\+||' -e 's|/\+$||' <<< $SSFT_RESULT)"
 					bad_chars="$(grep -o '[^[:alnum:]/._-]' <<< $mnt_point)"
 					msg_2=""
 					if grep -q ":/$mnt_point" <<< $MOUNT_POINT_LIST; then
-						msg_2="
-E: The mount point has already been set."
+						msg_2=$"
+ERROR:
+The mount point has already been set."
 					elif [ -n "$bad_chars" ]; then
-						msg_2="
-E: Your input contains the following invalid characters:
+						msg_2=$"
+ERROR:
+Your input contains the following invalid characters:
 
 $bad_chars"
 					elif [ "$mnt_point" = "root" ] || [ "$mnt_point" = "home" ]; then
-						msg_2="
-E: The mount point ´/$mnt_point´ is used for a subvolume."
+						msg_2=$"
+ERROR:
+The mount point ´/$mnt_point´ is used for a subvolume."
 					fi
 					
 					# Options when an invalid value is entered.
 					if [ -n "$msg_2" ]; then
-						msg="$msg_2
-						
-						Do you want to set a different mount point?"
+						msg=$"$msg_2
+
+Do you want to set a different mount point?"
 						if yesno "$title" "$msg"; then
-							msg=" 
-							Please input a mount point for $partition "
+							msg="
+Please input a mount point for $partition"
 							continue
 						else
 							break
@@ -1244,30 +1309,31 @@ E: The mount point ´/$mnt_point´ is used for a subvolume."
 		fi
 	done
 	if [ -z "$PART_LIST" ]; then
-		msg="
-		No partition left. "
+		msg=$"
+No partition left."
 	fi
 }
 
 # Function to ask the user if he wants the partitions to be
 # auto-mounted on boot
 # default is no
+echo $"#. TRANSLATORS: ### auto_mount_partitions ###" > /dev/null
 auto_mount_partitions() {
-	title="  Automount other partitions  "
-	msg=" 
-	Would you like all other partitions to be mounted 
-	automatically during bootup in addition to those 
-	already specified? 
+	title=$" Automount other partitions "
+	msg=$"
+Would you like all other partitions to be mounted
+automatically during bootup in addition to those
+already specified?
 
-	I: The mount points follow the pattern 
-	'/disks/sda4' or '/disks/nvme0n1p4'
+The mount points follow the pattern
+'/disks/sda4' or '/disks/nvme0n1p4'
+
+Default is 'no'"
 	
-	Default is 'no'"
-	
-	SSFT_DEFAULT="no"
-	options="no yes"
+	options="$option_no $option_yes"
+	SSFT_DEFAULT="$option_no"
 	if select_one "$title" "$msg" "$options"; then
-		AUTOMOUNT_BOOT="$SSFT_RESULT"
+		[ "$SSFT_RESULT" = "$option_yes" ] && AUTOMOUNT_BOOT="yes"
 	else
 		AUTOMOUNT_BOOT="no"
 	fi
@@ -1276,32 +1342,34 @@ auto_mount_partitions() {
 # Asks the user if the installer should not check if there is
 # enough space on the partition
 ### Currently unavailable
+echo $"#. TRANSLATORS: ### ignore_disk_space ###" > /dev/null
 ignore_disk_space() {
-	title="  Check for space  "
-	msg=" 
-	Do you want the program NOT to check if there is 
-	enough space to install siduction?
-	If you don't know what this means please choose 'no'"
+	title=$" Check Hard Drive Size "
+	msg=$"
+Do you want the program NOT to check if there is
+enough space to install siduction?
+If you don't know what this means please choose 'no'"
 	if yesno "$title" "$msg"; then
 		IGNORE_DISK_SPACE="yes"
 	fi
 }
 
+echo $"#. TRANSLATORS: ### input_real_name ###" > /dev/null
 input_real_name() {
-	title="  Input Real Name  "
-	msg="
-	Please input your real name "
+	title=$" Input Real Name "
+	msg=$"
+Please input your real name"
 
 	while ! input_string "$title" "$msg"; do
-		if yesno "$title" "
-			Continue without real name?"; then
+		if yesno "$title" $"
+Continue without real name?"; then
 			return 0
 		else
 			if ! input_string "$title" "$msg"; then
-				display_msg "$title" "
-				Multiple input errors for 'real name'.
-				
-				Continue without 'real name'."
+				display_msg "$title" $"
+Multiple input errors for 'real name'.
+
+Continue without 'real name'."
 				return 0
 			fi
 		fi
@@ -1310,22 +1378,22 @@ input_real_name() {
 	
 	# Make sure that name contains only valid characters
 	while grep -q "[$NAME_NOT_ALLOWED_CHARS]" <<< "$name"; do
-		title="  Real Name, not allowed Characters  "
-		msg="
-		Your input contains invalid characters.
-		
-		Characters which are not allowed are: 
+		title=$" Real Name, not allowed Characters "
+		msg=$"
+Your input contains invalid characters.
 
-		$NAME_NOT_ALLOWED_CHARS 
+Characters which are not allowed are:
 
-		Please input again your real name "
+$NAME_NOT_ALLOWED_CHARS
+
+Please input again your real name"
 		if input_string "$title" "$msg"; then
 			name="$SSFT_RESULT"
 		else
-			display_msg "$title" "
-			Multiple input errors for 'real name'.
-			
-			Continue without 'real name'."
+			display_msg "$title" $"
+Multiple input errors for real name.
+
+Continue without real name."
 			return 0
 		fi
 	done
@@ -1334,10 +1402,11 @@ input_real_name() {
 	REAL_NAME=$(sed -e "s/ /\\\ /g" -e "s/'/\\\'/g" <<< "$name")
 }
 
+echo $"#. TRANSLATORS: ### input_username ###" > /dev/null
 input_username() {
-	title="  Input username  "
-	msg="
-	Please input your username "
+	title=$" Input username "
+	msg=$"
+Please input your username"
 
 	if input_string "$title" "$msg"; then
 		USERNAME="$SSFT_RESULT"
@@ -1346,13 +1415,13 @@ input_username() {
 	length_check "$USERNAME" "username" "no" "1" "$title"
 
 	while ! grep -q "^[$USER_ALLOWED_CHARS]*$" <<< "$USERNAME"; do
-		msg="
-		Your input contains invalid characters.
-		Allowed characters are: 
+		msg=$"
+Your input contains invalid characters.
+Allowed characters are:
 
-		$USER_ALLOWED_CHARS 
+$USER_ALLOWED_CHARS
 
-		Please input username "
+Please input username"
 
 		if input_string "$title" "$msg"; then
 			USERNAME="$SSFT_RESULT"
@@ -1365,6 +1434,7 @@ input_username() {
 # Function to check if there is a username USERNAME in the home partition
 # chosen by the user. If yes it asks for a new username or removal of the
 # mount point
+echo $"#. TRANSLATORS: ### home_exists ###" > /dev/null
 home_exists() {
 	local user_list=""
 	if  [ -n "$HOME_PARTITION" ]; then
@@ -1386,20 +1456,22 @@ home_exists() {
 	# As long as there is a HOME_PARTITION set ask for new name or mount point removal
 	while [ -n "$HOME_PARTITION" ]; do
 		if grep -q "$USERNAME" <<< $user_list; then
-			msg="
-			The username already exists on the partition you
-			selected as home.
-			
-			Do you want to choose a new username or remove
-			the mount point? "
-			if select_one "  Check home  " "$msg" "new_username remove_mount-point"; then
-				if [ "$SSFT_RESULT" = "new_username" ]; then
+			msg=$"
+The username already exists on the partition you
+selected as home.
+
+Do you want to choose a new username or remove
+the mount point?"
+			option_1_home=$"new_username"
+			option_2_home=$"remove_mount_point"
+			if select_one $" Check home " "$msg" "$option_1_home $option_2_home"; then
+				if [ "$SSFT_RESULT" = "$option_1_home" ]; then
 					input_username
 				else
 					HOME_PARTITION=""
 				fi
 			else
-				error_msg "Check home" "Cancelling.." "1"
+				error_msg $"Check home" $"Cancelling.." "1"
 			fi
 			
 		else
@@ -1411,67 +1483,78 @@ home_exists() {
 	done
 }
 
+echo $"#. TRANSLATORS: ### input_user_pass ###" > /dev/null
 input_user_pass() {
-	msg="
-	Enter a user password. Will not be echoed.
+	msg=$"
+Enter a user password. Will not be echoed.
 
-I: Do not use a minus (-) as the first character 
-	of the password, a space as the last or a 
-	backslash (\) anywhere in the password 
-	as those are currently not supported."
+Attention:
+Do not use a minus (-) as the first character
+of the password, a space as the last or a
+backslash (\) anywhere in the password
+as those are currently not supported."
+
+	local err_msg=$"Can not continue without a user password"
+
 	if input_pass "$msg"; then
 		USERPASS="$SSFT_RESULT"
 	else
-		error_msg "Can not continue without a user password" "1"
+		error_msg "$err_msg" "1"
 	fi
 
 	length_check "$USERPASS" "user" "yes"
 
-	msg="
-	Please enter the password again. Will not be echoed"
+	msg=$"
+Please enter the user password again. Will not be echoed."
 	if input_pass "$msg"; then
 		pass2="$SSFT_RESULT"
 	else
-		error_msg "Can not continue without a user password" "1"
+		error_msg "$err_msg" "1"
 	fi
 
 	compare_pass "$USERPASS" "$pass2" "user"
 	USERPASS="$( mkpasswd --method=sha512crypt "$USERPASS" | sed 's/\$/\\$/g' )"
 }
 
+echo $"#. TRANSLATORS: ### input_root_pass ###" > /dev/null
 input_root_pass() {
 	pass2=""
-	msg="
-	Enter a ROOT password. Will not be echoed 
+	msg=$"
+Enter a ROOT password. Will not be echoed
 
-I: Do not use a minus (-) as the first character 
-	of the password, a space as the last or a 
-	backslash (\) anywhere in the password 
-	as those are currently not supported. "
+Attention:
+Do not use a minus (-) as the first character
+of the password, a space as the last or a
+backslash (\) anywhere in the password
+as those are currently not supported."
+
+	local err_msg=$"Can not continue without a root password"
+
 	if input_pass "$msg"; then
 		ROOTPASS="$SSFT_RESULT"
 	else
-		error_msg "Can not continue without a root password" "1"
+		error_msg "$err_msg" "1"
 	fi
 
 	length_check "$ROOTPASS" "root" "yes"
 
-	msg="
-	Please enter the password again. Will not be echoed"
+	msg=$"
+Please enter the root password again. Will not be echoed"
 	if input_pass "$msg"; then
 		pass2="$SSFT_RESULT"
 	else
-		error_msg "Can not continue without a root password" "1"
+		error_msg "$err_msg" "1"
 	fi
 
 	compare_pass "$ROOTPASS" "$pass2" "root"
 	ROOTPASS="$( mkpasswd --method=sha512crypt "$ROOTPASS" | sed 's/\$/\\$/g' )"
 }
 
+echo $"#. TRANSLATORS: ### input_hostname ###" > /dev/null
 input_hostname() {
-	title="  Input hostname  "
-	msg="
-	Please input hostname "
+	title=$" Input hostname "
+	msg=$"
+Please input hostname"
 	SSFT_DEFAULT="$HOST_NAME"
 	if input_string "$title" "$msg"; then
 		HOST_NAME="$SSFT_RESULT"
@@ -1480,17 +1563,18 @@ input_hostname() {
 	length_check "$HOST_NAME" "hostname" "no" "2" "$title"
 
 	while ! grep -q "^[$HOST_ALLOWED_CHARS][$HOST_ALLOWED_CHARS$HOST_ALLOWED_CHAR_OTHERS]*$" <<< "$HOST_NAME"; do
-		msg="
-		Hostname contains characters which are not allowed!
-		Allowed characters are: 
+		msg=$"
+Hostname contains characters which are not allowed!
+Allowed characters are:
 
-		$HOST_ALLOWED_CHARS 
+$HOST_ALLOWED_CHARS
 
-		$HOST_ALLOWED_CHAR_OTHERS 
+$HOST_ALLOWED_CHAR_OTHERS
 
-		W: The hostname must start with a letter! 
+WARNING:
+The hostname must start with a letter!
 
-		Please enter hostname "
+Please enter hostname"
 
 		if input_string "$title" "$msg"; then
 			HOST_NAME="$SSFT_RESULT"
@@ -1502,10 +1586,11 @@ input_hostname() {
 
 # Function so that the user can input some services that should
 # start during boot
+echo $"#. TRANSLATORS: ### input_services ###" > /dev/null
 input_services() {
-	title="  Services  "
-	msg="
-	Select the services you want to start on boot "
+	title=$" Services "
+	msg=$"
+Select the services you want to start on boot"
 	#services="cups smail ssh samba"
 	services="ssh"
 	if select_more "$title" "$msg" $services; then
@@ -1645,6 +1730,7 @@ write_config() {
 ### MAIN
 #-----------------------------------------------------------------------
 
+echo $"#. TRANSLATORS: ### MAIN ###" > /dev/null
 format_disk
 
 set_timezone
@@ -1662,9 +1748,9 @@ fi
 
 if [ -z "$FILESYSTEM" ]; then
 	# User must specify the file system of the root partition
-	msg="
-	Please let me know which file system
-	your root partition has."
+	msg=$"
+Please let me know which file system
+your root partition has"
 	select_fs "$msg"
 fi
 
@@ -1697,8 +1783,8 @@ input_services
 
 write_config
 
-display_msg "  cli-installer  " "
-	Finished creating configuration file"
+display_msg " cli-installer " $"
+Finished creating configuration file"
 
 check_for_mounted_disks "2"
 
@@ -1709,21 +1795,25 @@ if [ "$SSFT_FRONTEND" = "dialog" ]; then
 fi
 
 ### CALL INSTALLER
-title="  Call Installer  "
-msg="
- Finished all checks. 
- Do you want to start the installation? 
- I: If you choose 'no' the configuration file
-  will stay in $CONFIG_FILE! "
+echo $"#. TRANSLATORS: ### Call Installer ###" > /dev/null
+title=$" Call Installer "
+msg=$"
+Finished all checks.
+Do you want to start the installation?
+Attention:
+If you choose 'no' the configuration file
+will stay in $CONFIG_FILE!"
 if yesno "$title" "$msg"; then
 	clear
-	fll-installer || echo "Some error occured. Looking at $ERROR_LOG might provide you with answers" && exit 1
+	fll-installer || echo $"Some error occured.
+Looking at $ERROR_LOG_FILE
+might provide you with answers" && exit 1
 else
 	clear
 fi
 
 # if all goes well remove error log and resets $TERM and ssft.
-rm -f "$ERROR_LOG"
+rm -f "$ERROR_LOG_FILE"
 # Return to the previous tty setting.
 TERM=$term_org
 mv /usr/bin/ssft-bak.sh /usr/bin/ssft.sh

@@ -1,0 +1,1402 @@
+# cli-installer is a command line installer for siduction.
+# Copyright (C) 2026
+# This file is distributed under the same license as the 0.5 11 package.
+# FIRST AUTHOR axel.konrad@mailbox.org, 2026.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 0.5.11\n"
+"Report-Msgid-Bugs-To: axel.konrad@mailbox.org\n"
+"POT-Creation-Date: 2026-10-31 20:21+0100\n"
+"PO-Revision-Date: 2026-11-03 19:40+0100\n"
+"Last-Translator:  <axel.konrad@mailbox.org>\n"
+"Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. TRANSLATORS: Variables for 'yes' and 'no' that are used repeatedly
+#: cli-installer:55
+msgid "Yes"
+msgstr "Ja"
+
+#: cli-installer:56
+msgid "No"
+msgstr "Nein"
+ 
+#. TRANSLATORS: ### call_help ###
+#: cli-installer:62
+msgid ""
+"Usage: cli-installer -I [interface]\n"
+"Options:\n"
+" -v print program version\n"
+" -h print this help message\n"
+" -I interface\n"
+" -- select an interface to use with ssft.\n"
+" -- options are: text , dialog\n"
+" -- Default is dialog if installed"
+msgstr ""
+"Verwendung: cli-installer -I [Schnittstelle]\n"
+"Optionen:\n"
+" -v Programmversion anzeigen\n"
+" -h Diese Hilfe anzeigen\n"
+" -I Schnittstelle\n"
+" -- Wählen Sie eine Schnittstelle für ssft aus.\n"
+" -- Optionen sind: text, dialog\n"
+" -- Standard ist dialog, sofern installiert"
+
+#: cli-installer:83
+msgid "Error: You need to be root to run the script"
+msgstr ""
+"Fehler: Sie müssen als Root angemeldet sein,\n"
+"um das Skript auszuführen."
+
+#. TRANSLATORS: ### Set up frontend ###
+#: cli-installer:99
+msgid ""
+"dialog is not installed\n"
+"using text instead"
+msgstr ""
+"Das Programm dialog ist nicht installiert.\n"
+"Es wird einfacher Text verwendet"
+
+#: cli-installer:104
+msgid "Please install ssft"
+msgstr "Bitte installiere ssft"
+
+#. TRANSLATORS: ### config file exists ###
+#: cli-installer:162
+msgid ""
+"Error: Config file $CONFIG_FILE exists.\n"
+" Please remove it and run the script again."
+msgstr ""
+"Fehler: Die Konfigurationsdatei $CONFIG_FILE ist vorhanden.\n"
+"\tBitte löschen Sie sie und führen Sie das Skript erneut aus."
+
+#. TRANSLATORS: ### SSFT error_msg ###
+#: cli-installer:216
+msgid " ERROR "
+msgstr " FEHLER "
+
+#: cli-installer:218
+msgid ""
+"$msg\n"
+"\n"
+"$ERROR_LOG_FILE\n"
+"might contain more information"
+msgstr ""
+"$msg\n"
+"\n"
+"Die Datei $ERROR_LOG_FILE\n"
+"enthält möglicherweise weitere Informationen."
+
+#. TRANSLATORS: ### SSFT input_pass ###
+#: cli-installer:270
+msgid " Input Password "
+msgstr " Passwort Eingabe "
+
+#. TRANSLATORS: ### format_disk ###
+#: cli-installer:288
+msgid " Format disk "
+msgstr " Festplatte formatieren "
+
+#: cli-installer:289
+msgid ""
+"\n"
+"Do you want to partition your hard disk?"
+msgstr ""
+"\n"
+"Möchten sie die Festplatte formatieren?"
+
+#: cli-installer:292
+msgid ""
+"\n"
+"Please choose a partitioning program.\n"
+"Available programs are:"
+msgstr ""
+"\n"
+"Bitte wähle ein Partitionierungsprogramm.\n"
+"Folgende Programme stehen zur Verfügung:"
+
+#: cli-installer:300
+msgid ""
+"\n"
+"Please choose a disk to partition.\n"
+"Available disks are:"
+msgstr ""
+"\n"
+"Bitte wählen Sie eine Festplatte aus,\n"
+"die Sie partitionieren möchten.\n"
+"Folgende Festplatten stehen zur Verfügung:"
+
+#: cli-installer:313
+msgid ""
+"\n"
+"You have chosen not to partition your hard disk.\n"
+"If you have not at least one partition on the disk the\n"
+"installer will not be able to complete the installatio\n"
+"If you do not have a partition please abort now!\n"
+"\n"
+"Press ctrl+C to abort or ENTER to continue"
+msgstr ""
+"\n"
+"Sie haben sich entschieden, Ihre Festplatte nicht zu partitionieren.\n"
+"Wenn Sie nicht mindestens eine Partition auf der Festplatte haben,\n"
+"kann das Installationsprogramm die Installation nicht abschließen\n"
+"Wenn Sie keine Partition haben, brechen Sie den Vorgang bitte jetzt ab!\n"
+"\n"
+"Drücken Sie Strg+C, um den Vorgang abzubrechen,\n"
+"oder die Eingabetaste, um fortzufahren"
+
+#. TRANSLATORS: ### set_timezone ###
+#: cli-installer:328
+msgid " Timezone selection "
+msgstr " Auswahl der Zeitzone "
+
+#: cli-installer:329
+msgid ""
+"\n"
+"Current timezone is: $initialTZ\n"
+"\n"
+"Do you want to change the timezone?"
+msgstr ""
+"\n"
+"Die aktuelle Zeitzone ist: $initialTZ\n"
+"\n"
+"Möchten sie die Zeitzone ändern?"
+
+#: cli-installer:336
+msgid ""
+"\n"
+"Keeping current timezone"
+msgstr ""
+"\n"
+"Die gegenwärtige Zeitzone wird beibehalten"
+
+#. TRANSLATORS: ### check_con ###
+#: cli-installer:345
+msgid " Internet connection "
+msgstr " Verbindung mit dem Internet "
+
+#: cli-installer:350
+msgid ""
+"\n"
+"No Internet connection!\n"
+msgstr ""
+"\n"
+"Keine Verbindung zum Internet!\n"
+
+#: cli-installer:357
+msgid ""
+"$msg\n"
+"Would you like to set up a connection?"
+msgstr ""
+"$msg\n"
+"Möchten sie eine Verbindung herstellen?"
+
+#: cli-installer:372
+msgid ""
+"$msg\n"
+"If you want to connect to the Internet,\n"
+"please use the graphical program 'connman'\n"
+"and then restart the cli-installer.\n"
+msgstr ""
+"$msg\n"
+"Wenn Sie eine Verbindung zum Internet herstellen möchten,\n"
+"verwenden Sie bitte das grafische Programm ‚connman‘\n"
+"und starten Sie anschließend den CLI-Installer neu.\n"
+
+#: cli-installer:380
+msgid ""
+"\n"
+"Continue without Internet connection?"
+msgstr ""
+"\n"
+"Ohne Internetverbindung fortfahren?"
+
+#: cli-installer:383
+msgid ""
+"\n"
+"You will then be unable to update the\n"
+"apt source files or install software."
+msgstr ""
+"\n"
+"Sie können dann die apt-Quelldateien nicht \n"
+"aktualisieren oder Software installieren."
+
+#: cli-installer:388
+msgid "cli-installer canceled in check_con"
+msgstr "Abbruch des cli-installer in check_con"
+
+#. TRANSLATORS: ### length_check ###
+#: cli-installer:409
+msgid ""
+"\n"
+"The password is too short!\n"
+"It needs to be at least 6 characters long\n"
+"\n"
+"Enter a $type password. Will not be echoed"
+msgstr ""
+"\n"
+"Das Passwort ist zu kurz!\n"
+"Es muss mindestens 6 Zeichen lang sein.\n"
+"\n"
+"Geben Sie ein $type Passwort ein. Es wird nicht angezeigt."
+
+#: cli-installer:417
+msgid "Can not continue without a password"
+msgstr "Kann nicht ohne passwort fortfahren"
+
+#. Translater info: $type can be username, hostname, password
+#: cli-installer:423
+msgid ""
+"\n"
+"The $type is too short!\n"
+"It needs to be at least $num characters long\n"
+"\n"
+"Enter $type again."
+msgstr ""
+"\n"
+"$type ist zu kurz!\n"
+"Die Eingabe muss mindestens $num Zeichen lang sein.\n"
+"\n"
+"Bitte $type neu eingeben."
+
+#: cli-installer:431
+msgid "Can not continue without a $type"
+msgstr "Kann nicht ohne $type fortfahren."
+
+#. TRANSLATORS: ### compare_pass ###
+#: cli-installer:454
+msgid ""
+"\n"
+"The passwords do not match\n"
+"Enter a $type password. Will not be echoed"
+msgstr ""
+"\n"
+"Die Passwörter stimmen nicht überein\n"
+"Geben Sie ein $type Passwort ein.\n"
+"Die Eingabe wird nicht angezeigt."
+
+#: cli-installer:460
+msgid "Can not continue without a $type password"
+msgstr "Ohne ein $type Passwort kann nicht fortgefahren werden"
+
+#: cli-installer:465
+msgid ""
+"\n"
+"Please enter the password again. Will not be echoed"
+msgstr ""
+"\n"
+"Bitte geben Sie das Passwort erneut ein.\n"
+"Die Eingabe wird nicht angezeigt."
+
+#. TRANSLATORS: ### check_for_mounted_disks ###
+#: cli-installer:487
+msgid " Unmount Partitions "
+msgstr " Partitionen aushängen "
+
+#: cli-installer:488
+msgid ""
+"\n"
+"Some partitions are still mounted.\n"
+"You'll need to unmount them for\n"
+"the installer to continue.\n"
+"\n"
+"Unmount now?"
+msgstr ""
+"\n"
+"Einige Partitionen sind noch eingebunden.\n"
+"Sie müssen diese aushängen, damit\n"
+"der Installer fortfahren kann.\n"
+"\n"
+"Partitionen jetzt aushängen?"
+
+#: cli-installer:499
+msgid ""
+"\n"
+"Could not unmount all partitions.\n"
+"Aborting.."
+msgstr ""
+"\n"
+"Es konnten nicht alle Partitionen ausgehängt werden.\n"
+"Abbruch..."
+
+#: cli-installer:503
+msgid ""
+"\n"
+"Could not unmount all partitions.\n"
+"Aborting..\n"
+"\n"
+"If you choose 'no' the configuration file will\n"
+"stay in $CONFIG_FILE!"
+msgstr ""
+"\n"
+"Es konnten nicht alle Partitionen ausgehängt werden.\n"
+"Abbruch...\n"
+"\n"
+"Wenn Sie ‚Nein‘ wählen, bleibt die Konfigurationsdatei\n"
+"$CONFIG_FILE erhalten!"
+
+#: cli-installer:512
+msgid "Partitions unmounted successfully"
+msgstr "Partitionen erfolgreich ausgehängt"
+
+#: cli-installer:516
+msgid ""
+"\n"
+"You chose not to unmount the partitions.\n"
+"Aborting.."
+msgstr ""
+"\n"
+"Sie haben sich entschieden, die Partitionen nicht auszuhängen.\n"
+"Abbruch..."
+
+#: cli-installer:520
+msgid ""
+"\n"
+"You chose not to unmount the partitions.\n"
+"Aborting..\n"
+"\n"
+"If you choose 'no' the configuration file will\n"
+"stay in $CONFIG_FILE!"
+msgstr ""
+"\n"
+"Sie haben sich entschieden, die Partitionen nicht aufzuhängen.\n"
+"Abbruch...\n"
+"\n"
+"Wenn Sie Nein wählen, bleibt die Konfigurationsdatei\n"
+"in $CONFIG_FILE!"
+
+#. TRANSLATORS: ### check_efi ###
+#: cli-installer:591
+msgid ""
+" The device does not have a GUID partition table.\n"
+"An ESP is not necessary."
+msgstr ""
+"Das Laufwerk verfügt nicht über eine GUID-Partitionstabelle.\n"
+"Ein ESP ist nicht erforderlich."
+
+#: cli-installer:596
+msgid " It is not the first partition on this device."
+msgstr "Es ist nicht die erste Partition auf diesem Gerät."
+
+#: cli-installer:600
+msgid " The partition type is not set to EFI System."
+msgstr "Der Partitionstyp ist nicht auf ‚EFI-System‘ gesetzt."
+
+#: cli-installer:604
+msgid " ESP format is incorrect "
+msgstr " Die ESP ist falsch formatiert "
+
+#: cli-installer:605
+msgid ""
+"\n"
+"The ESP must be formatted as vfat.\n"
+"\n"
+"Do you want the program to format $partition?\n"
+"\n"
+"VERY IMPORTANT WARNING!\n"
+"This will destroy all data on $partition!"
+msgstr ""
+"\n"
+"Die ESP muss mit vfat formatiert sein.\n"
+"\n"
+"Möchten Sie, dass das Programm $partition formatiert?\n"
+"\n"
+"SEHR WICHTIGE WARNUNG!\n"
+"Dadurch werden alle Daten auf $partition gelöscht!"
+
+#: cli-installer:617
+msgid " The file system format is not suitable."
+msgstr "Das Dateisystemformat ist nicht geeignet."
+
+#. TRANSLATORS: ### check_xboot ###
+#: cli-installer:634
+msgid " XBOOTLDR format is incorrect "
+msgstr " Die XBOOTLDR Partition ist falsch formatiert "
+
+#: cli-installer:635
+msgid ""
+"\n"
+"The XBOOTLDR partition must be formatted as vfat.\n"
+"\n"
+"Do you want the program to format $partition?\n"
+"\n"
+"VERY IMPORTANT WARNING!\n"
+"This will destroy all data on $partition!"
+msgstr ""
+"\n"
+"Die XBOOTLDR-Partition muss als vfat formatiert werden.\n"
+"\n"
+"Möchten Sie, dass das Programm $partition formatiert?\n"
+"\n"
+"SEHR WICHTIGE WARNUNG!\n"
+"Dadurch werden alle Daten auf $partition gelöscht!"
+
+#. TRANSLATORS: ### non_free_sources ###
+#: cli-installer:678
+msgid " Additional non-free sources "
+msgstr " Zusätzliche ‚non-free‘ Quellen "
+
+#: cli-installer:679
+msgid ""
+"\n"
+"Would you also like to use 'non-free' sources?\n"
+"\n"
+"Default is '$option_no'.\n"
+"\n"
+"Selecting '$option_yes' adds 'contrib' and 'non-free' packages to the\n"
+"software sources. This allows you to install proprietary software or\n"
+"non-free drivers (like nvidia).\n"
+"This means that you diviate from the debian dfsg guidelines."
+msgstr ""
+"\n"
+"Möchten Sie auch ‚non-free‘ Quellen verwenden?\n"
+"\n"
+"Die Standardeinstellung ist '$option_no'.\n"
+"\n"
+"Wenn Sie '$option_yes' auswählen, werden die Pakete aus den Repositorien\n"
+"'contrib' und 'non-free' zu den Softwarequellen hinzugefügt. Dadurch\n"
+"können Sie proprietäre Software oder unfreie Treiber (z. B. Nvidia)\n"
+"installieren.\n"
+"Das bedeutet, dass Sie von den DFSG-Richtlinien von Debian abweichen."
+
+#: cli-installer:712
+msgid ""
+"\n"
+"Now the package index files are\n"
+"synchronized from their sources."
+msgstr ""
+"\n"
+"Jetzt werden die Paketindexdateien\n"
+"mit ihren Quellen synchronisiert."
+
+#: cli-installer:719
+msgid ""
+"\n"
+"Error:\n"
+"No internet connection.\n"
+"Can't update the package index files."
+msgstr ""
+"\n"
+"Fehler:\n"
+"Keine Internetverbindung.\n"
+"Die Paketindexdateien können nicht aktualisiert werden."
+
+#. TRANSLATORS: ### format_root ###
+#: cli-installer:730
+msgid " Format hard disk "
+msgstr " Festplatte formatieren "
+
+#: cli-installer:731
+msgid ""
+"\n"
+"Do you want the installer to format\n"
+"your root partition?"
+msgstr ""
+"\n"
+"Möchten Sie, dass das Installationsprogramm\n"
+"Ihre Root-Partition formatiert?"
+
+#: cli-installer:735
+msgid ""
+"\n"
+"Select the file system to format your\n"
+"root partition with."
+msgstr ""
+"\n"
+"Wählen Sie das Dateisystem aus, mit dem\n"
+"Ihre Root-Partition formatiert werden soll."
+
+#: cli-installer:746
+msgid " Filesystem selection "
+msgstr " Dateisystemauswahl "
+
+#: cli-installer:752
+msgid ""
+"\n"
+"Cannot continue without specifying the\n"
+"file system format for the root partition."
+msgstr ""
+"\n"
+"Ohne Angabe des Dateisystemformats für die Root-Partition\n"
+"kann nicht fortgefahren werden."
+
+#: cli-installer:764
+msgid ""
+"\n"
+"Your selection is btrfs.\n"
+"Packages Snapper and siduction-btrfs\n"
+"will now be installed."
+msgstr ""
+"\n"
+"Ihre Auswahl ist btrfs.\n"
+"Die Pakete Snapper und siduction-btrfs\n"
+"werden nun installiert."
+
+#: cli-installer:770
+msgid ""
+"\n"
+"Can't install Snapper and siduction-btrfs.\n"
+"You will need to do this after the system installation."
+msgstr ""
+"\n"
+"Snapper und siduction-btrfs können nicht installiert werden.\n"
+"Sie müssen dies nach der Systeminstallation tun."
+
+#. TRANSLATORS: ### choose_root ###
+#: cli-installer:790
+msgid " Install Partition "
+msgstr " Installationspartition "
+
+#: cli-installer:791
+msgid ""
+"\n"
+"Choose a partition to install siduction onto.\n"
+"Available partitions are:"
+msgstr ""
+"\n"
+"Wählen Sie eine Partition aus, auf der siduction installiert werden soll.\n"
+"Verfügbare Partitionen sind:"
+
+#. TRANSLATORS: ### custom_root ###
+#: cli-installer:820
+msgid " Partitioning "
+msgstr " Partitionierung "
+
+#: cli-installer:821
+msgid ""
+"\n"
+"No partitions were detected by the installer.\n"
+"Do you want to manually set a partion?"
+msgstr ""
+"\n"
+"Vom Installationsprogramm wurden keine Partitionen erkannt.\n"
+"Möchten Sie eine Partition manuell festlegen?"
+
+#: cli-installer:825
+msgid ""
+"\n"
+"Please input a root partition."
+msgstr ""
+"\n"
+"Bitte geben Sie eine Root-Partition ein."
+
+#: cli-installer:827
+msgid " Root partition "
+msgstr " Root Partition "
+
+#: cli-installer:832
+msgid ""
+"\n"
+"The partition you entered is not a block device.\n"
+"Please enter a root partition."
+msgstr ""
+"\n"
+"Die von Ihnen eingegebene Partition ist kein Blockgerät.\n"
+"Bitte geben Sie eine Root Partition ein."
+
+#: cli-installer:848
+msgid ""
+"\n"
+"You have not entered a valid partition.\n"
+"Please enter a root partition"
+msgstr ""
+"\n"
+"Sie haben keine gültige Partition eingegeben.\n"
+"Bitte geben Sie eine Root Partition ein."
+
+#: cli-installer:863
+msgid "Can not continue without root partition"
+msgstr "Ohne Root Partition kann nicht fortgefahren werden"
+
+#: cli-installer:876
+msgid "Can not continue without partition"
+msgstr "Ohne Partition kann nicht fortgefahren werden"
+
+#. TRANSLATORS: ### input_boot_loader ###
+#: cli-installer:884
+msgid ""
+"\n"
+"Select a bootloader.\n"
+"\n"
+"Default is GRUB.\n"
+"\n"
+"I: systemd-boot requires:\n"
+"- UEFI hardware\n"
+"- GPT partition table\n"
+"- The following partitions must be on the same disk.\n"
+"-- ESP, first partition, vfat file system\n"
+"-- OS partition, mountpoint /\n"
+"-- Optional:\n"
+"-- XBOOTLDR, at least 1 GB, vfat file system\n"
+"-- (recommended for dual-boot with Windows)"
+msgstr ""
+"\n"
+"\n"
+"Wählen Sie einen Bootloader aus.\n"
+"\n"
+"Standardmäßig ist GRUB eingestellt.\n"
+"\n"
+"I: systemd-boot erfordert:\n"
+"- UEFI-Hardware\n"
+"- GPT-Partitionstabelle\n"
+"- Die folgenden Partitionen müssen sich auf derselben Festplatte befinden.\n"
+"-- ESP, erste Partition, vfat-Dateisystem\n"
+"-- Betriebssystempartition, Einhängepunkt /\n"
+"-- Optional:\n"
+"-- XBOOTLDR, mindestens 1 GB, vfat-Dateisystem\n"
+"-- (empfohlen für Dual-Boot mit Windows)"
+
+#: cli-installer:905
+msgid " systemd-boot installation verification "
+msgstr " Voraussetzungen für systemd-boot "
+
+#: cli-installer:906
+msgid ""
+"\n"
+"The check of the conditions for installing\n"
+"systemd-boot will now start."
+msgstr ""
+"\n"
+"Die Überprüfung der Voraussetzungen für die Installation\n"
+"von systemd-boot wird nun gestartet."
+
+#: cli-installer:947
+msgid ""
+"\n"
+"SUCCESS\n"
+"Use $found as ESP, mounted at /efi\n"
+"and\n"
+"$found_xboot as XBOOTLDR, mounted at /boot"
+msgstr ""
+"\n"
+"ERFOLG\n"
+"Verwende $found als ESP, eingehängt unter /efi\n"
+"und\n"
+"$found_xboot als XBOOTLDR, eingehängt unter /boot"
+
+#: cli-installer:960
+msgid ""
+"\n"
+"SUCCESS\n"
+"Use $found as ESP, mounted at /boot"
+msgstr ""
+"\n"
+"ERFOLG\n"
+"Verwende $found als ESP, gemountet unter /boot"
+
+#: cli-installer:968
+msgid ""
+"\n"
+"ERROR with the properties of the ESP.\n"
+"$msg\n"
+"\n"
+"What would you like to do?"
+msgstr ""
+"\n"
+"FEHLER bei den Eigenschaften der ESP.\n"
+"$msg\n"
+"\n"
+"Was möchtest du tun?"
+
+#: cli-installer:973
+msgid "Fallback_to_GRUB"
+msgstr "Auf_GRUB_zurücksetzen"
+
+#: cli-installer:974
+msgid "Cancel_the_cli-installer"
+msgstr "Den_cli-installer_abbrechen"
+
+#: cli-installer:982
+msgid ""
+"\n"
+"Switch to the GRUB boot manager."
+msgstr ""
+"\n"
+"Wechsel zum Bootmanager GRUB."
+
+#: cli-installer:989
+msgid "cli-installer due to unusable ESP canceled"
+msgstr "cli-installer auf Grund einer nicht verwendbaren ESP abgebrochen."
+
+#: cli-installer:997
+msgid ""
+"\n"
+"ERROR: No ESP found on $d_name.\n"
+"Switch to the GRUB boot manager."
+msgstr ""
+"\n"
+"FEHLER: Keine ESP auf $d_name gefunden.\n"
+"Wechsel zum Bootmanager GRUB."
+
+#: cli-installer:1004
+msgid ""
+"\n"
+"ERROR:\n"
+"No Globally Unique Identifier Partition Table (GPT)\n"
+"on the HD.\n"
+"Switch to the GRUB boot manager."
+msgstr ""
+"\n"
+"FEHLER:\n"
+"Keine Globally Unique Identifier Partitions Tabelle (GPT)\n"
+"auf der Festplatte.\n"
+"Wechseln zum Bootmanager GRUB."
+
+#: cli-installer:1013
+msgid "cli-installer canceled in input_boot_loader"
+msgstr "Abbruch des cli-installers in input_boot_loader"
+
+#. TRANSLATORS: ### place_boot_loader ###
+#: cli-installer:1032
+msgid ""
+"\n"
+"Where do you want the boot-loader to be installed?"
+msgstr ""
+"\n"
+"Wo soll der Bootloader installiert werden?"
+
+#: cli-installer:1048
+msgid ""
+"\n"
+"No ESP found.\n"
+msgstr ""
+"\n"
+"Keine ESP gefunden.\n"
+
+#: cli-installer:1056
+msgid ""
+"\n"
+"Please select a partition to be used as ESP."
+msgstr ""
+"\n"
+"Bitte wählen Sie eine Partition aus, die als ESP verwendet werden soll."
+
+#: cli-installer:1072
+msgid " $partition cannot be ESP "
+msgstr " $partition kann keine ESP sein "
+
+#: cli-installer:1073
+msgid ""
+"\n"
+"$msg\n"
+"\n"
+"What would you like to do?"
+msgstr ""
+"\n"
+"$msg\n"
+"\n"
+"Was möchten Sie tun?"
+
+#: cli-installer:1077
+msgid "Repeat_selection"
+msgstr "Auswahl_wiederholen"
+
+#: cli-installer:1078
+msgid "Fallback_to_MBR"
+msgstr "Auf_MBR_zurücksetzen"
+
+#: cli-installer:1085
+msgid ""
+"\n"
+"$partition cannot be ESP\n"
+"Select another partition."
+msgstr ""
+"\n"
+"$partition kann nicht als ESP verwendet werden\n"
+"Wählen Sie eine andere Partition aus."
+
+#: cli-installer:1103
+msgid ""
+"cli-installer canceled in\n"
+"the place_boot_loader, select ESP"
+msgstr ""
+"cli-installer in place_boot_loader, ESP auswählen abgebrochen"
+
+#: cli-installer:1110
+msgid "cli-installer canceled in place_boot_loader"
+msgstr "cli-installer wurde in place_boot_loader abgebrochen"
+
+#: cli-installer:1118
+msgid ""
+"\n"
+"GRUB will be installed on to ESP $partition\n"
+"mounted at /boot/efi."
+msgstr ""
+"\n"
+"Installiere GRUB in die ESP $partition,\n"
+"eingebunden unter /boot/efi."
+
+#: cli-installer:1125
+msgid ""
+"$msg_noesp\n"
+"GRUB will be installed on to the MBR of $d_name."
+msgstr ""
+"$msg_noesp\n"
+"GRUB wird in den MBR von $d_name installiert."
+
+#: cli-installer:1131
+msgid ""
+"\n"
+"GRUB will be installed on to the root partition\n"
+"$p_name or on a partition of your choice\n"
+"that is mounted under /boot.\n"
+"\n"
+"You can make your selection in the module \n"
+"'Set mount points'."
+msgstr ""
+"\n"
+"GRUB wird auf der Root-Partition\n"
+"$p_name oder auf einer Partition Ihrer Wahl\n"
+"installiert, die unter /boot eingebunden ist.\n"
+"\n"
+"Sie können Ihre Auswahl im Modul \n"
+"‚Mount-Punkte festlegen‘ treffen."
+
+#. TRANSLATORS: ### auto_detect_swap ###
+#: cli-installer:1151
+msgid " Swap autodetect "
+msgstr " Swap automatisch ermitteln "
+
+#: cli-installer:1152
+msgid ""
+"\n"
+"Do you want the installer to autodetect swap?"
+msgstr ""
+"\n"
+"Soll das Installationsprogramm den Swap automatisch ermitteln?"
+
+#. TRANSLATORS: ### select_swap ###
+#: cli-installer:1164
+msgid " Select swap "
+msgstr " Swap auswählen "
+
+#: cli-installer:1166
+msgid ""
+"\n"
+"Select the partition(s) you want to be\n"
+"used as swap by the installer"
+msgstr ""
+"\n"
+"Wählen Sie die Partition(en) aus, die\n"
+"vom Installationsprogramm als Swap verwendet werden sollen"
+
+#: cli-installer:1175
+msgid ""
+"\n"
+"You have no swap partitions.\n"
+"Nothing to select"
+msgstr ""
+"\n"
+"Sie haben keine Swap-Partitionen.\n"
+"Nichts zum auswählen"
+
+#. TRANSLATORS: ### mount_points ###
+#: cli-installer:1185
+msgid " Set mount points "
+msgstr " Mount-Punkte festlegen "
+
+#: cli-installer:1187
+msgid ""
+"\n"
+"WARNING:\n"
+"The partitions need to be already formated.\n"
+"\n"
+"The root partition and, if specified earlier,\n"
+"the swap partition, have already been set up\n"
+"and should not be set up again.\n"
+msgstr ""
+"\n"
+"WARNUNG:\n"
+"Die Partitionen müssen bereits formatiert sein.\n"
+"\n"
+"Die Root-Partition und, falls zuvor angegeben,\n"
+"die Swap-Partition wurden bereits eingerichtet\n"
+"und sollten nicht erneut eingerichtet werden.\n"
+
+#: cli-installer:1196
+msgid ""
+"\n"
+"WARNING:\n"
+"The Btrfs file system was selected for the\n"
+"installation. We strongly recommend against\n"
+"creating any additional partitions.\n"
+"Instead, additional subvolumes should be\n"
+"created as needed after installation and let\n"
+"Btrfs handle disk space management automatically.\n"
+"$msg_1\n"
+"Do you still want to continue set mount points?"
+msgstr ""
+"\n"
+"WARNUNG:\n"
+"Für die Installation wurde das Btrfs-Dateisystem ausgewählt.\n"
+"Wir raten dringend davon ab, zusätzliche Partitionen anzulegen.\n"
+"Stattdessen sollten bei Bedarf nach der Installation zusätzliche\n"
+"Subvolumen angelegt werden. Btrfs verwaltet den Speicherplatz\n"
+"dann automatisch.\n"
+"$msg_1\n"
+"Möchten Sie dennoch mit der Festlegung der Mount-Punkte fortfahren?"
+
+#: cli-installer:1207
+msgid ""
+"\n"
+"Do you want to set mount points for other partitions?\n"
+"$msg_1"
+msgstr ""
+"\n"
+"Möchten Sie Mount-Punkte für weitere Partitionen festlegen?\n"
+"$msg_1"
+
+#: cli-installer:1215
+msgid ""
+"\n"
+"Finished setting mount points.\n"
+"$msg"
+msgstr ""
+"\n"
+"Festlegung der Mount-Punkte abgeschlossen.\n"
+"$msg"
+
+#. TRANSLATORS: ### set_mount_points ###
+#: cli-installer:1229
+msgid ""
+"\n"
+"Choose a partition to set its mount point.\n"
+"Available partitions are:"
+msgstr ""
+"\n"
+"Wählen Sie eine Partition aus, um deren Mount-Punkt festzulegen.\n"
+"Verfügbare Partitionen sind:"
+
+#: cli-installer:1236
+msgid ""
+"\n"
+"Choose a mount point for $partition"
+msgstr ""
+"\n"
+"Wählen Sie einen Mount-Punkt für $partition"
+
+#: cli-installer:1242
+msgid ""
+"\n"
+"You have canceled the process."
+msgstr ""
+"\n"
+"Sie haben den Vorgang abgebrochen."
+
+#: cli-installer:1257
+msgid ""
+"\n"
+"Please input a mount point for $partition"
+msgstr ""
+"\n"
+"Bitte geben Sie einen Mount-Punkt für $partition ein"
+
+#: cli-installer:1265
+msgid ""
+"\n"
+"ERROR:\n"
+"The mount point has already been set."
+msgstr ""
+"\n"
+"FEHLER:\n"
+"Der Mount-Punkt wurde bereits festgelegt."
+
+#: cli-installer:1269
+msgid ""
+"\n"
+"ERROR:\n"
+"Your input contains the following invalid characters:\n"
+"\n"
+"$bad_chars"
+msgstr ""
+"\n"
+"FEHLER:\n"
+"Ihre Eingabe enthält die folgenden ungültigen Zeichen:\n"
+"\n"
+"$bad_chars"
+
+#: cli-installer:1275
+msgid ""
+"\n"
+"ERROR:\n"
+"The mount point ´/$mnt_point´ is used for a subvolume."
+msgstr ""
+"\n"
+"FEHLER:\n"
+"Der Mount-Punkt ´/$mnt_point´ wird bereits für ein Subvolume verwendet."
+
+#: cli-installer:1282
+msgid ""
+"$msg_2\n"
+"\n"
+"Do you want to set a different mount point?"
+msgstr ""
+"$msg_2\n"
+"\n"
+"Möchten Sie einen anderen Mount-Punkt festlegen?"
+
+#: cli-installer:1312
+msgid ""
+"\n"
+"No partition left."
+msgstr ""
+"\n"
+"Keine Partition mehr vorhanden."
+
+#. TRANSLATORS: ### auto_mount_partitions ###
+#: cli-installer:1322
+msgid " Automount other partitions "
+msgstr " Andere Partitionen automatisch einbinden "
+
+#: cli-installer:1323
+msgid ""
+"\n"
+"Would you like all other partitions to be mounted\n"
+"automatically during bootup in addition to those\n"
+"already specified?\n"
+"\n"
+"The mount points follow the pattern\n"
+"'/disks/sda4' or '/disks/nvme0n1p4'\n"
+"\n"
+"Default is 'no'"
+msgstr ""
+"\n"
+"Möchten Sie, dass alle anderen Partitionen zusätzlich zu den\n"
+"bereits angegebenen beim Systemstart automatisch eingebunden werden?\n"
+"\n"
+"Die Mount-Punkte folgen dem Muster\n"
+"'/disks/sda4' oder '/disks/nvme0n1p4'\n"
+"\n"
+"Standard ist 'Nein'"
+
+#. TRANSLATORS: ### ignore_disk_space ###
+#: cli-installer:1347
+msgid " Check Hard Drive Size "
+msgstr " Festplattengröße prüfen "
+
+#: cli-installer:1348
+msgid ""
+"\n"
+"Do you want the program NOT to check if there is\n"
+"enough space to install siduction?\n"
+"If you don't know what this means please choose 'no'"
+msgstr ""
+"\n"
+"Möchten Sie, dass das Programm NICHT prüft, ob genügend\n"
+"Speicherplatz für die Installation von siduction vorhanden ist?\n"
+"Wenn Sie nicht wissen, was das bedeutet, wählen Sie bitte 'Nein'"
+
+#. TRANSLATORS: ### input_real_name ###
+#: cli-installer:1359
+msgid " Input Real Name "
+msgstr " Eingabe des echten Namen "
+
+#: cli-installer:1360
+msgid ""
+"\n"
+"Please input your real name"
+msgstr ""
+"\n"
+"Bitte geben Sie Ihren echten Namen ein"
+
+#: cli-installer:1364
+msgid ""
+"\n"
+"Continue without real name?"
+msgstr ""
+"\n"
+"Ohne echten Namen fortfahren?"
+
+#: cli-installer:1369
+msgid ""
+"\n"
+"Multiple input errors for 'real name'.\n"
+"\n"
+"Continue without 'real name'."
+msgstr ""
+"\n"
+"Mehrere Eingabefehler für den echten Namen.\n"
+"\n"
+"Ohne echten Namen fortfahren."
+
+#: cli-installer:1381
+msgid " Real Name, not allowed Characters "
+msgstr " Echter Name, unzulässige Zeichen "
+
+#: cli-installer:1382
+msgid ""
+"\n"
+"Your input contains invalid characters.\n"
+"\n"
+"Characters which are not allowed are:\n"
+"\n"
+"$NAME_NOT_ALLOWED_CHARS\n"
+"\n"
+"Please input again your real name"
+msgstr ""
+"\n"
+"Ihre Eingabe enthält ungültige Zeichen.\n"
+"\n"
+"Folgende Zeichen sind nicht zulässig:\n"
+"\n"
+"$NAME_NOT_ALLOWED_CHARS\n"
+"\n"
+"Bitte geben Sie Ihren echten Namen erneut ein"
+
+#: cli-installer:1393
+msgid ""
+"\n"
+"Multiple input errors for real name.\n"
+"\n"
+"Continue without real name."
+msgstr ""
+"\n"
+"Mehrere Eingabefehler beim echten Namen.\n"
+"\n"
+"Fahre ohne echten Namen fort."
+
+#. TRANSLATORS: ### input_username ###
+#: cli-installer:1407
+msgid " Input username "
+msgstr " Benutzername eingeben "
+
+#: cli-installer:1408
+msgid ""
+"\n"
+"Please input your username"
+msgstr ""
+"\n"
+"Bitte geben Sie Ihren Benutzernamen ein"
+
+#: cli-installer:1418
+msgid ""
+"\n"
+"Your input contains invalid characters.\n"
+"Allowed characters are:\n"
+"\n"
+"$USER_ALLOWED_CHARS\n"
+"\n"
+"Please input username"
+msgstr ""
+"\n"
+"Ihre Eingabe enthält ungültige Zeichen.\n"
+"Zulässige Zeichen sind:\n"
+"\n"
+"$USER_ALLOWED_CHARS\n"
+"\n"
+"Bitte geben Sie einen anderen Benutzernamen ein"
+
+#. TRANSLATORS: ### home_exists ###
+#: cli-installer:1459
+msgid ""
+"\n"
+"The username already exists on the partition you\n"
+"selected as home.\n"
+"\n"
+"Do you want to choose a new username or remove\n"
+"the mount point?"
+msgstr ""
+"\n"
+"Der Benutzername existiert bereits auf der Partition, die Sie\n"
+"als Home-Verzeichnis ausgewählt haben.\n"
+"\n"
+"Möchten Sie einen neuen Benutzernamen wählen oder\n"
+"den Einhängepunkt entfernen?"
+
+#: cli-installer:1465
+msgid "new_username"
+msgstr "Neuer_Benutzername"
+
+#: cli-installer:1466
+msgid "remove_mount_point"
+msgstr "Mount-Punkt_entfernen"
+
+#: cli-installer:1467
+msgid " Check home "
+msgstr " Home-Verzeichnis prüfen "
+
+#: cli-installer:1474
+msgid "Check home"
+msgstr "Home-Verzeichnis prüfen"
+
+#: cli-installer:1474
+msgid "Cancelling.."
+msgstr "Abbruch..."
+
+#. TRANSLATORS: ### input_user_pass ###
+#: cli-installer:1488
+msgid ""
+"\n"
+"Enter a user password. Will not be echoed.\n"
+"\n"
+"Attention:\n"
+"Do not use a minus (-) as the first character\n"
+"of the password, a space as the last or a\n"
+"backslash (\\) anywhere in the password\n"
+"as those are currently not supported."
+msgstr ""
+"\n"
+"Geben Sie ein Benutzerpasswort ein. Es wird nicht angezeigt.\n"
+"\n"
+"Achtung:\n"
+"Verwenden Sie\n"
+"kein Minuszeichen (-) als erstes Zeichen des Passworts,\n"
+"kein Leerzeichen als letztes Zeichen und\n"
+"keinen Backslash (\\) an irgendeiner Stelle im Passwort.\n"
+"Diese werden derzeit nicht unterstützt."
+
+#: cli-installer:1497
+msgid "Can not continue without a user password"
+msgstr "Ohne Benutzerpasswort kann nicht fortgefahren werden."
+
+#: cli-installer:1507
+msgid ""
+"\n"
+"Please enter the user password again. Will not be echoed."
+msgstr ""
+"\n"
+"Geben Sie das Benutzerpasswort erneut ein. Es wird nicht angezeigt."
+
+#. TRANSLATORS: ### input_root_pass ###
+#: cli-installer:1522
+msgid ""
+"\n"
+"Enter a ROOT password. Will not be echoed\n"
+"\n"
+"Attention:\n"
+"Do not use a minus (-) as the first character\n"
+"of the password, a space as the last or a\n"
+"backslash (\\) anywhere in the password\n"
+"as those are currently not supported."
+msgstr ""
+"\n"
+"Geben Sie ein ROOT-Passwort ein. Es wird nicht angezeigt.\n"
+"\n"
+"Achtung:\n"
+"Verwenden Sie\n"
+"kein Minuszeichen (-) als erstes Zeichen des Passworts,\n"
+"kein Leerzeichen als letztes Zeichen und\n"
+"keinen Backslash (\\) an irgendeiner Stelle im Passwort.\n"
+"Diese Zeichen werden derzeit nicht unterstützt."
+
+#: cli-installer:1531
+msgid "Can not continue without a root password"
+msgstr "Ohne Root Passwort kann nicht fortgefahren werden."
+
+#: cli-installer:1541
+msgid ""
+"\n"
+"Please enter the root password again. Will not be echoed"
+msgstr ""
+"\n"
+"Geben Sie das ROOT-Passwort erneut ein. Es wird nicht angezeigt."
+
+#. TRANSLATORS: ### input_hostname ###
+#: cli-installer:1555
+msgid " Input hostname "
+msgstr " Hostnamen eingeben "
+
+#: cli-installer:1556
+msgid ""
+"\n"
+"Please input hostname"
+msgstr ""
+"\n"
+"Bitte geben Sie den Hostnamen ein"
+
+#: cli-installer:1566
+msgid ""
+"\n"
+"Hostname contains characters which are not allowed!\n"
+"Allowed characters are:\n"
+"\n"
+"$HOST_ALLOWED_CHARS\n"
+"\n"
+"$HOST_ALLOWED_CHAR_OTHERS\n"
+"\n"
+"WARNING:\n"
+"The hostname must start with a letter!\n"
+"\n"
+"Please enter hostname"
+msgstr ""
+"\n"
+"Der Hostname enthält unzulässige Zeichen!\n"
+"Zulässige Zeichen sind:\n"
+"\n"
+"$HOST_ALLOWED_CHARS\n"
+"\n"
+"$HOST_ALLOWED_CHAR_OTHERS\n"
+"\n"
+"WARNUNG:\n"
+"Der Hostname muss mit einem Buchstaben beginnen!\n"
+"\n"
+"Bitte geben Sie einen anderen Hostnamen ein"
+
+#. TRANSLATORS: ### input_services ###
+#: cli-installer:1591
+msgid " Services "
+msgstr " Dienste "
+
+#: cli-installer:1592
+msgid ""
+"\n"
+"Select the services you want to start on boot"
+msgstr ""
+"\n"
+"Wählen Sie die Dienste aus, die beim Systemstart gestartet werden sollen"
+
+#. TRANSLATORS: ### MAIN ###
+#: cli-installer:1751
+msgid ""
+"\n"
+"Please let me know which file system\n"
+"your root partition has"
+msgstr ""
+"\n"
+"Bitte geben Sie an, welches Dateisystem\n"
+"Ihre Root Partition verwendet"
+
+#: cli-installer:1786
+msgid ""
+"\n"
+"Finished creating configuration file"
+msgstr ""
+"\n"
+"Die Erstellung der Konfigurationsdatei ist abgeschlossen."
+
+#. TRANSLATORS: ### Call Installer ###
+#: cli-installer:1799
+msgid " Call Installer "
+msgstr " Installationsprogramm aufrufen "
+
+#: cli-installer:1800
+msgid ""
+"\n"
+"Finished all checks.\n"
+"Do you want to start the installation?\n"
+"Attention:\n"
+"If you choose 'no' the configuration file\n"
+"will stay in $CONFIG_FILE!"
+msgstr ""
+"\n"
+"Alle Prüfungen sind abgeschlossen.\n"
+"Möchten Sie die Installation starten?\n"
+"Achtung:\n"
+"Wenn Sie 'Nein' wählen, bleibt die Konfigurationsdatei\n"
+"$CONFIG_FILE erhalten!"
+
+#: cli-installer:1808
+msgid ""
+"Some error occured.\n"
+"Looking at $ERROR_LOG_FILE\n"
+"might provide you with answers"
+msgstr ""
+"Es ist ein Fehler aufgetreten.\n"
+"Ein Blick in die Datei $ERROR_LOG_FILE\n"
+"könnte ihnen Antworten liefern."

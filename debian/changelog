@@ -1,8 +1,14 @@
+cli-installer (0.6.0) unstable; urgency=medium
+
+  [ Axel Konrad ]
+  * cli-installer
+    - Initial commit with localization for three languages (de, es, fr).
+
 cli-installer (0.5.11) unstable; urgency=medium
 
   [ Axel Konrad ]
   * cli-installer
-    - Function ´select_fs´: Fixed an issue witinstall btrfs packages
+    - Function ´select_fs´: Fixed an issue with install btrfs packages
     - Function ´check_con´: After using `nmtui`, run `ping` twice, as the
       first attempt sometimes fails.
 
