@@ -761,18 +761,38 @@ file system format for the root partition." "1"
 		MNT_POINTS="${MNT_POINTS/root /}"
 		
 		# Install Snapper and siduction-btrfs
+		local instal_result="bad"
 		display_msg "$title" $"
 Your selection is btrfs.
 Packages Snapper and siduction-btrfs
 will now be installed."
 		clear
-		if ! /usr/bin/apt install /usr/share/siduction/btrfs-packages/*; then
+		
+		if grep -q -- "- nox -" /etc/siduction-version; then
+			# Do not install any graphical tools with NOX.
+			if /usr/bin/apt install \
+				/usr/share/siduction/btrfs-packages/snapper* \
+				/usr/share/siduction/btrfs-packages/siduction-btrfs* \
+				/usr/share/siduction/btrfs-packages/libsnapper7* \
+				/usr/share/siduction/btrfs-packages/libbtrfsutil1* \
+				/usr/share/siduction/btrfs-packages/libbtrfs0* \
+				/usr/share/siduction/btrfs-packages/libboost-thread1* ; then
+				instal_result="ok"
+			fi
+		else
+			if /usr/bin/apt install /usr/share/siduction/btrfs-packages/*; then
+				instal_result="ok"
+			fi
+		fi
+		
+		if [ "$instal_result" = "bad" ]; then
 			display_msg "$title" $"
 Can't install Snapper and siduction-btrfs.
 You will need to do this after the system installation."
 			return
 		fi
 		sleep 2
+		
 		# Snapper basic configuration
 		cp /usr/share/snapper/config-templates/default /etc/snapper/configs/root
 		sed -i '/SNAPPER_CONFIGS/s/""/"root"/' /etc/default/snapper

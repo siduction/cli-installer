@@ -6,10 +6,10 @@
 #
 msgid ""
 msgstr "Project-Id-Version: 0.5.11\n"
-"Report-Msgid-Bugs-To: axel.konrad@mailbox.org\n"
+"Report-Msgid-Bugs-To: ak-li@siduction.org\n"
 "POT-Creation-Date: 2026-10-31 21:02+0100\n"
 "PO-Revision-Date: <po-date>\n"
-"Last-Translator: Axel Konrad axel.konrad@mailbox.org\n"
+"Last-Translator: Axel Konrad ak-li@siduction.org\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
